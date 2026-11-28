@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>WE-ILA — AWĪLU — Signal Archive</title>
+<link rel="stylesheet" href="shared/archive.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<nav class="sa-nav"><a href="https://zanzietattoos-bit.github.io/signal-archive/">&larr; Signal Archive</a><strong>WE-ILA</strong></nav>
+<header class="hero">
+ <div class="ht">
+  <p class="prompt">12 tracks &middot; one take each</p>
+  <h1>WE-ILA<span>AWĪLU</span></h1>
+  <p class="lede">Twelve tracks, from NO ROOM (INTRO) to PUT ME BACK. Track 10 is a studio edit.</p>
+  <ul class="chips"><li>12 tracks</li><li id="rt"></li><li>Track 10: studio edit</li><li class="warn">Machine-checked only</li></ul>
+ </div>
+ <img class="art" src="artwork/cover.jpg" alt="Placeholder cover: the title WE-ILA in cream above AWĪLU in gold on a lapis-blue field, framed by rows of abstract gold wedge marks, with the label 12 tracks, placeholder art" width="1400" height="1400">
+</header>
+<div class="wrap">
+ <main>
+  <section class="proc" aria-labelledby="ph">
+   <div class="phd"><h2 id="ph">The tablet</h2><span class="stat" id="stat">unread</span></div>
+   <div class="now"><span class="nn" id="nn">--</span><div><div class="nt" id="nt">nothing read</div><div class="nx" id="nx"></div></div></div>
+   <div id="player"></div>
+  </section>
+ </main>
+ <aside class="side">
+  <section class="card"><h3>Details</h3>
+   <dl><dt>Album</dt><dd>WE-ILA &mdash; AWĪLU</dd><dt>Artist</dt><dd>WE-ILA</dd><dt>Tracks</dt><dd id="f1"></dd><dt>Runtime</dt><dd id="f2"></dd><dt>Playlist made</dt><dd>27 Sep 2026 (sampled)</dd><dt>Track 10</dt><dd>Studio edit. Full title: ENKI &mdash; WE-ILA + ORIGINAL ENKI &mdash; STUDIO EDIT</dd><dt>Credit</dt><dd>TBC</dd><dt>Format</dt><dd>MP3 320 kbps</dd></dl></section>
+  <section class="card"><h3>Lyrics</h3><p class="sm">None are held locally for this album, so none are shown. Nothing here was transcribed or invented.</p></section>
+ </aside>
+</div>
+<section class="band"><div class="in"><h2>Notes from the measurements</h2><p id="selintro"></p><ul id="sel" class="sel"></ul><p class="tiny">Nobody has listened to these edits. Every note on this page comes from measuring the audio, not from hearing it.</p></div></section>
+<section class="band dk"><div class="in"><h2>Credits</h2><div id="credits"></div></div></section>
+<script src="manifest.js"></script>
+<script src="shared/signal-player.js"></script>
+<script>
+(function(){
+ var M=window.ALBUM_MANIFEST, root=document.getElementById('player'), N=M.tracks.length, $=function(i){return document.getElementById(i)}, P=function(n){return('0'+n).slice(-2)};
+ SignalPlayer.mount(root,M);
+ $('rt').textContent=SignalPlayer.fmt(M.total_duration); $('f1').textContent=N; $('f2').textContent=SignalPlayer.fmt(M.total_duration); $('selintro').textContent=M.selection_summary;
+ var sl=$('sel'); M.tracks.forEach(function(t){var li=document.createElement('li');var b=document.createElement('b');b.textContent=P(t.n)+' '+t.title;li.appendChild(b);
+  li.appendChild(document.createTextNode(' \u2014 '+(t.flags&&t.flags.length?t.flags.join(' '):'No flags from the machine checks.')));if(t.flags&&t.flags.length)li.className='fl';sl.appendChild(li);});
+ var c=M.credits, ch=$('credits');
+ [c.band,c.producer_writer,c.voice_and_music,c.artwork,c.lyrics,'Audio: '+M.audio_note].forEach(function(r,i){var p=document.createElement('p');p.textContent=r;if(i>=3)p.className='tiny';ch.appendChild(p);});
+ root.addEventListener('sp:track',function(e){var t=e.detail.track, nx=M.tracks[e.detail.index+1];
+  $('nn').textContent=P(t.n); $('nt').textContent=t.title; $('nx').textContent=nx?'next: '+P(nx.n)+' '+nx.title:'end of the tablet'; $('stat').textContent='reading';});
+})();
+</script>
+</body>
+</html>
