@@ -1,0 +1,29 @@
+/* Shared baseline only: layout reset + archive nav + neutral player skeleton.
+   Each album page overrides with its own theme file. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0c0c0d;color:#e9e6df}
+a{color:inherit}
+.sa-nav{display:flex;gap:1rem;align-items:center;padding:.75rem 1rem;border-bottom:1px solid #ffffff22;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.sa-nav a{text-decoration:none;opacity:.8}.sa-nav a:hover{opacity:1}
+.sp-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.75rem 0}
+.sp-now{flex:1 1 100%;font-weight:600}
+.sp-btn{min-width:2.75rem;min-height:2.75rem;font-size:1.1rem;border:1px solid currentColor;background:transparent;color:inherit;border-radius:.4rem;cursor:pointer}
+.sp-seek{flex:1 1 10rem;min-width:8rem}.sp-vol{width:6rem}
+.sp-time{font-variant-numeric:tabular-nums;font-size:.85rem;min-width:3rem;text-align:center}
+.sp-cont{font-size:.8rem;opacity:.85}
+.sp-msg{flex:1 1 100%;font-size:.85rem;min-height:1.2em;opacity:.85}
+.sp-list{list-style:none;margin:0;padding:0}
+.sp-track{display:flex;align-items:center;gap:.5rem;border-top:1px solid #ffffff1a}
+.sp-track-btn{flex:1;display:flex;gap:.75rem;align-items:baseline;padding:.7rem .25rem;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.sp-n{opacity:.6;font-variant-numeric:tabular-nums}.sp-title{flex:1}.sp-dur{opacity:.6;font-size:.85rem}
+.sp-dl{font-size:.75rem;opacity:.7;padding:.4rem}
+.sp-current .sp-title{font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.sp-missing,.sp-error{opacity:.45}
+.sp-lyrics{white-space:pre-wrap;margin-top:1rem;font-size:.9rem;opacity:.9}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.sp-thumb{width:44px;height:44px;object-fit:cover;border-radius:.2rem;align-self:center}
+.sp-note{display:block;font-size:.72rem;opacity:.7;font-weight:400}
+.sp-alt{font:inherit;font-size:.7rem;padding:.3rem .5rem;border:1px solid currentColor;background:transparent;color:inherit;border-radius:.3rem;cursor:pointer;opacity:.75}
+.sp-alt:hover,.sp-on-alt .sp-alt{opacity:1}
